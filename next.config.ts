@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Served at nycnow.app/crowd (hub proxy). proxy.ts maps the standalone domain root onto it.
+  basePath: "/crowd",
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
