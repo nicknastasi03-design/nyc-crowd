@@ -58,7 +58,8 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    loadEvents("Brooklyn", "");
+    const t = setTimeout(() => loadEvents("Brooklyn", ""), 0);
+    return () => clearTimeout(t);
   }, [loadEvents]);
 
   const filtered = events.filter((ev) =>
