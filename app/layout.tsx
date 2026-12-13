@@ -12,9 +12,18 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://nycnow.app"),
   title: "NYC Crowd Radar — Street Fairs, Parades & Road Closures Today",
   description:
     "See why your NYC neighborhood or subway station is packed today: live permitted street fairs, parades, block parties, and road closures.",
+  // This app also answers on its own domains. nycnow.app is the address search engines should index.
+  alternates: { canonical: "https://nycnow.app/crowd" },
+  openGraph: {
+    type: "website",
+    siteName: "NYC Now",
+    url: "https://nycnow.app/crowd",
+    locale: "en_US",
+  },
 };
 
 export default function RootLayout({
