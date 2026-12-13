@@ -6,11 +6,10 @@ import {
   ArrowUpRight,
   CalendarDays,
   Loader2,
-  MapPin,
   Search,
-  TrainFront,
 } from "lucide-react";
 import MotionShell from "@/components/MotionShell";
+import ToolDrawing from "@/components/ToolDrawing";
 
 interface EventItem {
   id: string;
@@ -70,47 +69,13 @@ export default function Home() {
   return (
     <div className="min-h-screen overflow-x-hidden">
       <MotionShell />
-      <header className="sticky top-0 z-30 border-b border-[#dfd3c6] bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-3 sm:px-6">
-          <div className="flex items-baseline gap-2 min-w-0">
-            <span className="dk-display text-lg sm:text-xl font-bold text-[#231a16] whitespace-nowrap">
-              NYC Crowd
-            </span>
-            <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-widest text-[#b45309]">
-              crowd.nycsubway.app
-            </span>
-          </div>
-
-          <nav className="flex shrink-0 items-center gap-2.5 sm:gap-3 text-xs font-medium text-[#665850]">
-            <a href="https://nycsubway.app" className="inline-flex items-center gap-1 hover:underline">
-              <TrainFront className="h-3.5 w-3.5 text-[#b45309]" />
-              Subway
-            </a>
-            <a href="https://airport.nycsubway.app" className="hover:underline">
-              Airport
-            </a>
-            <a href="https://pitstop.nycsubway.app" className="hidden sm:inline hover:underline">
-              Pitstop
-            </a>
-            <a
-              href="https://www.checkmyblock.me"
-              className="inline-flex items-center gap-1 font-semibold text-[#231a16] hover:underline"
-            >
-              <MapPin className="h-3.5 w-3.5 text-[#b45309]" />
-              CheckMyBlock
-              <ArrowUpRight className="h-3 w-3 opacity-60" />
-            </a>
-          </nav>
-        </div>
-      </header>
-
       <main className="mx-auto max-w-5xl px-4 pb-24 pt-10 sm:px-6 sm:pt-14 space-y-8">
-        <section className="grid gap-8 border-b border-[#dfd3c6] pb-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+        <section className="grid gap-8 border-b border-[var(--c-border)] pb-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div className="space-y-3">
-            <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#b45309]">
+            <div className="text-[13px] font-semibold text-[var(--c-accent)]">
               NYC Permitted Events &amp; Street Closures
             </div>
-            <h1 data-reveal-text className="dk-display text-4xl font-semibold text-[#231a16] sm:text-5xl">
+            <h1 data-reveal-text className="dk-display text-4xl font-semibold text-[var(--c-ink)] sm:text-5xl">
               <span className="line-mask">
                 <span className="reveal-item">Why is my block</span>
               </span>
@@ -118,33 +83,34 @@ export default function Home() {
                 <span className="reveal-item">packed today?</span>
               </span>
             </h1>
-            <p className="max-w-xl text-base leading-relaxed text-[#665850]">
+            <p className="max-w-xl text-base leading-relaxed text-[var(--c-muted)]">
               Live NYC permitted street fairs, parades, block parties, athletic runs, and road
               closures so you don&apos;t walk straight into gridlock.
             </p>
           </div>
 
           <div className="space-y-3">
+            <ToolDrawing className="mb-6 hidden lg:block" />
             <form
               onSubmit={(e) => {
                 e.preventDefault();
                 loadEvents(borough, query);
               }}
-              className="flex items-center gap-2 rounded-xl border border-[#dfd3c6] bg-white p-1.5 shadow-sm"
+              className="nn-field"
             >
-              <Search className="ml-2.5 h-4 w-4 shrink-0 text-[#665850]" />
+              <Search className="ml-2.5 h-4 w-4 shrink-0 text-[var(--c-muted)]" />
               <input
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Filter street or event (e.g. Flatbush, Prospect)..."
-                className="w-full bg-transparent py-2 text-sm text-[#231a16] placeholder-[#8c7b71] outline-none"
+                className="w-full bg-transparent py-2 text-sm text-[var(--c-ink)] placeholder-[var(--c-subtle)] outline-none"
               />
               <button
                 type="submit"
                 disabled={loading}
                 data-magnetic="0.28"
-                className="shrink-0 rounded-lg bg-[#b45309] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white hover:opacity-90 disabled:opacity-60"
+                className="shrink-0 rounded-lg nn-key px-4 py-2 text-[13px] font-semibold text-white hover:opacity-90 disabled:opacity-60"
               >
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Search"}
               </button>
@@ -161,8 +127,8 @@ export default function Home() {
                   }}
                   className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${
                     borough === b
-                      ? "border-[#b45309] bg-[#efe6dc] text-[#231a16]"
-                      : "border-[#dfd3c6] bg-white text-[#665850] hover:bg-[#efe6dc]"
+                      ? "border-[var(--c-accent)] bg-[var(--c-surface-2)] text-[var(--c-ink)]"
+                      : "border-[var(--c-border)] bg-[var(--c-surface)] text-[var(--c-muted)] hover:bg-[var(--c-surface-2)]"
                   }`}
                 >
                   {b}
@@ -173,8 +139,8 @@ export default function Home() {
                 onClick={() => setClosuresOnly((v) => !v)}
                 className={`ml-auto rounded-lg border px-2.5 py-1 text-xs font-semibold ${
                   closuresOnly
-                    ? "border-[#b45309] bg-[#b45309] text-white"
-                    : "border-[#dfd3c6] bg-white text-[#665850]"
+                    ? "border-[var(--c-accent)] nn-key text-white"
+                    : "border-[var(--c-border)] bg-[var(--c-surface)] text-[var(--c-muted)]"
                 }`}
               >
                 Street Closures Only
@@ -184,45 +150,45 @@ export default function Home() {
         </section>
 
         {error && (
-          <div className="rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-800">
+          <div className="rounded-xl border border-[var(--c-bad)] bg-[var(--c-bad-soft)] p-4 text-sm text-[var(--c-bad)]">
             {error}
           </div>
         )}
 
         <section aria-live="polite" aria-busy={loading} className="space-y-3">
           {loading ? (
-            <div className="py-10 text-center text-sm text-[#665850]">
+            <div className="py-10 text-center text-sm text-[var(--c-muted)]">
               Loading NYC Permitted Events...
             </div>
           ) : filtered.length === 0 ? (
-            <div className="rounded-xl border border-[#dfd3c6] bg-white p-6 text-center text-sm text-[#665850]">
+            <div className="rounded-xl border border-[var(--c-border)] bg-[var(--c-surface)] p-6 text-center text-sm text-[var(--c-muted)]">
               No matching upcoming events found in {borough}.
             </div>
           ) : (
-            <div className="rounded-xl border border-[#dfd3c6] bg-white divide-y divide-[#dfd3c6] overflow-hidden">
+            <div className="rounded-xl border border-[var(--c-border)] bg-[var(--c-surface)] divide-y divide-[var(--c-border)] overflow-hidden">
               {filtered.map((ev) => {
                 const hasClosure = ev.closure && !/none|n\/a/i.test(ev.closure);
                 return (
                   <div key={ev.id} className="p-4 space-y-1.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="text-sm font-semibold text-[#231a16]">{ev.name}</h2>
-                        <span className="rounded bg-[#efe6dc] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#665850]">
+                        <h2 className="text-sm font-semibold text-[var(--c-ink)]">{ev.name}</h2>
+                        <span className="rounded bg-[var(--c-surface-2)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--c-muted)]">
                           {ev.type}
                         </span>
                         {hasClosure && (
-                          <span className="rounded bg-rose-50 border border-rose-200 px-2 py-0.5 font-mono text-[10px] font-bold text-rose-700">
+                          <span className="rounded bg-[var(--c-bad-soft)] border border-[var(--c-bad)]/30 px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--c-bad)]">
                             {ev.closure}
                           </span>
                         )}
                       </div>
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#665850]">
+                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--c-muted)]">
                         <CalendarDays className="h-3 w-3" />
                         {ev.start}
                       </span>
                     </div>
                     {ev.location && (
-                      <p className="text-xs text-[#665850]">{ev.location}</p>
+                      <p className="text-xs text-[var(--c-muted)]">{ev.location}</p>
                     )}
                   </div>
                 );
@@ -231,13 +197,13 @@ export default function Home() {
           )}
         </section>
 
-        <footer className="mt-14 flex flex-wrap items-center justify-between gap-2 border-t border-[#dfd3c6] pt-6 text-xs text-[#665850]">
-          <span>Built by Drevic — Need a custom web app or site?</span>
+        <footer className="mt-14 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--c-border)] pt-6 text-xs text-[var(--c-muted)]">
+          <span>Built by Drevic. Need a custom web app or site?</span>
           <a
             href="https://drevic.com?ref=crowd"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-[#b45309] hover:underline"
+            className="inline-flex items-center gap-1 font-semibold text-[var(--c-accent)] hover:underline"
           >
             drevic.com
             <ArrowUpRight className="h-3.5 w-3.5" />
