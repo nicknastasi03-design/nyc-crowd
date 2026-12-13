@@ -72,7 +72,7 @@ export default function Home() {
       <main className="mx-auto max-w-5xl px-4 pb-24 pt-10 sm:px-6 sm:pt-14 space-y-8">
         <section className="grid gap-8 border-b border-[var(--c-border)] pb-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div className="space-y-3">
-            <div className="text-[13px] font-semibold text-[var(--c-accent)]">
+            <div className="text-[0.8125rem] font-semibold text-[var(--c-accent)]">
               NYC Permitted Events &amp; Street Closures
             </div>
             <h1 data-reveal-text className="dk-display text-4xl font-semibold text-[var(--c-ink)] sm:text-5xl">
@@ -110,7 +110,7 @@ export default function Home() {
                 type="submit"
                 disabled={loading}
                 data-magnetic="0.28"
-                className="shrink-0 rounded-lg nn-key px-4 py-2 text-[13px] font-semibold text-white hover:opacity-90 disabled:opacity-60"
+                className="shrink-0 rounded-lg nn-key px-4 py-2 text-[0.8125rem] font-semibold text-[var(--c-surface)] hover:opacity-90 disabled:opacity-60"
               >
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Search"}
               </button>
@@ -139,7 +139,7 @@ export default function Home() {
                 onClick={() => setClosuresOnly((v) => !v)}
                 className={`ml-auto rounded-lg border px-2.5 py-1 text-xs font-semibold ${
                   closuresOnly
-                    ? "border-[var(--c-accent)] nn-key text-white"
+                    ? "border-[var(--c-accent)] nn-key text-[var(--c-surface)]"
                     : "border-[var(--c-border)] bg-[var(--c-surface)] text-[var(--c-muted)]"
                 }`}
               >
@@ -173,16 +173,16 @@ export default function Home() {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
                         <h2 className="text-sm font-semibold text-[var(--c-ink)]">{ev.name}</h2>
-                        <span className="rounded bg-[var(--c-surface-2)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--c-muted)]">
+                        <span className="rounded bg-[var(--c-surface-2)] px-2 py-0.5 font-mono text-[0.625rem] font-semibold text-[var(--c-muted)]">
                           {ev.type}
                         </span>
                         {hasClosure && (
-                          <span className="rounded bg-[var(--c-bad-soft)] border border-[var(--c-bad)]/30 px-2 py-0.5 font-mono text-[10px] font-bold text-[var(--c-bad)]">
+                          <span className="rounded bg-[var(--c-bad-soft)] border border-[var(--c-bad)]/30 px-2 py-0.5 font-mono text-[0.625rem] font-bold text-[var(--c-bad)]">
                             {ev.closure}
                           </span>
                         )}
                       </div>
-                      <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--c-muted)]">
+                      <span className="inline-flex items-center gap-1 font-mono text-[0.6875rem] text-[var(--c-muted)]">
                         <CalendarDays className="h-3 w-3" />
                         {ev.start}
                       </span>
