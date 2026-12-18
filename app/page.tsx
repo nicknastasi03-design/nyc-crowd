@@ -73,14 +73,14 @@ export default function Home() {
         <section className="grid gap-8 border-b border-[var(--c-border)] pb-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div className="space-y-3">
             <div className="text-[0.8125rem] font-semibold text-[var(--c-accent)]">
-              NYC Permitted Events &amp; Street Closures
+              NYC Crowds Today
             </div>
             <h1 data-reveal-text className="dk-display text-4xl font-semibold text-[var(--c-ink)] sm:text-5xl">
               <span className="line-mask">
-                <span className="reveal-item">Why is my block</span>
+                <span className="reveal-item">Why is NYC</span>
               </span>
               <span className="line-mask">
-                <span className="reveal-item">packed today?</span>
+                <span className="reveal-item">so crowded today?</span>
               </span>
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-[var(--c-muted)]">
