@@ -9,7 +9,7 @@ import {
   Search,
 } from "lucide-react";
 import MotionShell from "@/components/MotionShell";
-import ToolDrawing from "@/components/ToolDrawing";
+import ToolModel, { ToolLcd } from "@/components/ToolModel";
 
 interface EventItem {
   id: string;
@@ -70,7 +70,7 @@ export default function Home() {
     <div className="min-h-screen overflow-x-hidden">
       <MotionShell />
       <main className="mx-auto max-w-5xl px-4 pb-24 pt-10 sm:px-6 sm:pt-14 space-y-8">
-        <section className="grid gap-8 border-b border-[var(--c-border)] pb-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+        <section className="nn-hero">
           <div className="space-y-3">
             <div className="text-[0.8125rem] font-semibold text-[var(--c-accent)]">
               NYC Crowds Today
@@ -89,8 +89,10 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="space-y-3">
-            <ToolDrawing className="mb-6 hidden lg:block" />
+          <ToolModel slug="crowd" />
+          <div className="nn-deck">
+            <ToolLcd label={borough === "All" ? "All boroughs" : borough} value={error || (loading && !events.length) ? undefined : events.length} note={error ? "Events did not load" : loading ? "Reading city event permits" : "permitted events listed"} busy={loading} />
+            <div className="nn-ctl">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -125,10 +127,10 @@ export default function Home() {
                     setBorough(b);
                     loadEvents(b, query);
                   }}
-                  className={`rounded-lg border px-2.5 py-1 text-xs font-medium ${
+                  className={`nn-k ${
                     borough === b
-                      ? "border-[var(--c-accent)] bg-[var(--c-surface-2)] text-[var(--c-ink)]"
-                      : "border-[var(--c-border)] bg-[var(--c-surface)] text-[var(--c-muted)] hover:bg-[var(--c-surface-2)]"
+                      ? "is-on"
+                      : ""
                   }`}
                 >
                   {b}
@@ -137,20 +139,21 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => setClosuresOnly((v) => !v)}
-                className={`ml-auto rounded-lg border px-2.5 py-1 text-xs font-semibold ${
+                className={`nn-k sm:ml-auto ${
                   closuresOnly
-                    ? "border-[var(--c-accent)] nn-key text-[var(--c-surface)]"
-                    : "border-[var(--c-border)] bg-[var(--c-surface)] text-[var(--c-muted)]"
+                    ? "is-on"
+                    : ""
                 }`}
               >
                 Street Closures Only
               </button>
             </div>
+            </div>
           </div>
         </section>
 
         {error && (
-          <div className="rounded-xl border border-[var(--c-bad)] bg-[var(--c-bad-soft)] p-4 text-sm text-[var(--c-bad)]">
+          <div className="nn-note bg-[var(--c-bad-soft)] p-4 text-sm text-[var(--c-bad)]">
             {error}
           </div>
         )}
@@ -161,11 +164,11 @@ export default function Home() {
               Loading NYC Permitted Events...
             </div>
           ) : filtered.length === 0 ? (
-            <div className="rounded-xl border border-[var(--c-border)] bg-[var(--c-surface)] p-6 text-center text-sm text-[var(--c-muted)]">
+            <div className="nn-sheet text-center text-sm text-[var(--c-muted)]">
               No matching upcoming events found in {borough}.
             </div>
           ) : (
-            <div className="rounded-xl border border-[var(--c-border)] bg-[var(--c-surface)] divide-y divide-[var(--c-border)] overflow-hidden">
+            <div className="nn-sheet divide-y divide-[var(--c-border)]">
               {filtered.map((ev) => {
                 const hasClosure = ev.closure && !/none|n\/a/i.test(ev.closure);
                 return (
