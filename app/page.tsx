@@ -20,6 +20,16 @@ interface EventItem {
   closure: string;
   start: string;
   end: string;
+  today: boolean;
+  more: number;
+}
+
+const day = (s: string) => new Date(`${s.slice(0, 10)}T12:00:00`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+const time = (s: string) => new Date(s.replace(" ", "T")).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).replace(":00", "");
+function when(e: EventItem) {
+  const sameDay = e.start.slice(0, 10) === e.end.slice(0, 10);
+  const span = sameDay ? `${e.today ? "Today" : day(e.start)}, ${time(e.start)} to ${time(e.end)}` : e.today ? `On now, until ${day(e.end)}` : `${day(e.start)} to ${day(e.end)}`;
+  return span + (e.more ? `, and ${e.more} more ${e.more === 1 ? "date" : "dates"}` : "");
 }
 
 const BOROUGHS = ["Brooklyn", "Manhattan", "Queens", "Bronx", "Staten Island", "All"];
@@ -31,6 +41,7 @@ export default function Home() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [events, setEvents] = useState<EventItem[]>([]);
+  const [todayCount, setTodayCount] = useState(0);
   const abortRef = useRef<AbortController | null>(null);
 
   const loadEvents = useCallback(async (boro: string, q: string) => {
@@ -49,6 +60,7 @@ export default function Home() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Failed to load events");
       setEvents(json.events || []);
+      setTodayCount(json.todayCount || 0);
     } catch (e) {
       if (e instanceof DOMException && e.name === "AbortError") return;
       setError(e instanceof Error ? e.message : "Failed to load");
@@ -91,7 +103,7 @@ export default function Home() {
 
           <ToolModel slug="crowd" />
           <div className="nn-deck">
-            <ToolLcd label={borough === "All" ? "All boroughs" : borough} value={error || (loading && !events.length) ? undefined : events.length} note={error ? "Events did not load" : loading ? "Reading city event permits" : "permitted events listed"} busy={loading} />
+            <ToolLcd label={borough === "All" ? "All boroughs" : borough} value={error || (loading && !events.length) ? undefined : todayCount} note={error ? "Events did not load" : loading ? "Reading city event permits" : todayCount === 1 ? "permitted event today" : "permitted events today"} busy={loading} />
             <div className="nn-ctl">
             <form
               onSubmit={(e) => {
@@ -168,14 +180,20 @@ export default function Home() {
               No matching upcoming events found in {borough}.
             </div>
           ) : (
+            [
+              { title: "Today", items: filtered.filter((ev) => ev.today) },
+              { title: "Coming up", items: filtered.filter((ev) => !ev.today) },
+            ].filter((g) => g.items.length).map((g) => (
+            <div key={g.title} className="space-y-3 pt-4 first:pt-0">
+            <h2 className="text-lg font-semibold text-[var(--c-ink)]">{g.title}</h2>
             <div className="nn-sheet divide-y divide-[var(--c-border)]">
-              {filtered.map((ev) => {
+              {g.items.map((ev) => {
                 const hasClosure = ev.closure && !/none|n\/a/i.test(ev.closure);
                 return (
                   <div key={ev.id} className="p-4 space-y-1.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="text-sm font-semibold text-[var(--c-ink)]">{ev.name}</h2>
+                        <h3 className="text-sm font-semibold text-[var(--c-ink)]">{ev.name}</h3>
                         <span className="rounded bg-[var(--c-surface-2)] px-2 py-0.5 font-mono text-[0.625rem] font-semibold text-[var(--c-muted)]">
                           {ev.type}
                         </span>
@@ -187,7 +205,7 @@ export default function Home() {
                       </div>
                       <span className="inline-flex items-center gap-1 font-mono text-[0.6875rem] text-[var(--c-muted)]">
                         <CalendarDays className="h-3 w-3" />
-                        {ev.start}
+                        {when(ev)}
                       </span>
                     </div>
                     {ev.location && (
@@ -197,6 +215,8 @@ export default function Home() {
                 );
               })}
             </div>
+            </div>
+            ))
           )}
         </section>
 
