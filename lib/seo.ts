@@ -14,8 +14,12 @@ export const FAQ: Array<{ q: string; a: string }> = [
     "a": "Often because of a permitted event: a parade, street fair, race, block party or festival. Pick a borough to see what the city has approved for today and the days ahead, and which ones close a street."
   },
   {
-    "q": "Which streets are closed today in NYC?",
-    "a": "Turn on the closures filter to see only the events with a street or curb closure. For construction closures on a block, use ParkWatch."
+    "q": "Why is my street so crowded today?",
+    "a": "Check your borough for an event on or near your street. If nothing is listed, it may just be the usual rush, and How Busy, also part of NYC Now, shows the normal crowd for each hour."
+  },
+  {
+    "q": "Which streets are closed for events in NYC today?",
+    "a": "Turn on the closures filter to see only the events with a street or curb closure. If your own street is closed and no event is listed, check the address in ParkWatch for construction."
   },
   {
     "q": "Is there a parade in NYC today?",
