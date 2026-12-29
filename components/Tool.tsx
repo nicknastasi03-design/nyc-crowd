@@ -1,6 +1,7 @@
 "use client";
 
 import { BASE } from "@/lib/base";
+import { steadyFetch } from "@/lib/load";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   ArrowUpRight,
@@ -54,7 +55,7 @@ export default function Tool({ children }: { children?: ReactNode }) {
     try {
       const params = new URLSearchParams({ borough: boro });
       if (q.trim()) params.set("q", q.trim());
-      const res = await fetch(`${BASE}/api/events?${params.toString()}`, {
+      const res = await steadyFetch(`${BASE}/api/events?${params.toString()}`, {
         signal: controller.signal,
       });
       const json = await res.json();
