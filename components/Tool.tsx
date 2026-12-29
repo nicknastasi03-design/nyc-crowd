@@ -38,7 +38,7 @@ export default function Tool({ children }: { children?: ReactNode }) {
   const [borough, setBorough] = useState("Brooklyn");
   const [query, setQuery] = useState("");
   const [closuresOnly, setClosuresOnly] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [events, setEvents] = useState<EventItem[]>([]);
   const [todayCount, setTodayCount] = useState(0);
@@ -75,7 +75,7 @@ export default function Tool({ children }: { children?: ReactNode }) {
   }, [loadEvents]);
 
   const filtered = events.filter((ev) =>
-    closuresOnly ? ev.closure && !/none|n\/a/i.test(ev.closure) : true
+    closuresOnly ? /full street|sidewalk and street/i.test(ev.closure) : true
   );
 
   return (
@@ -96,8 +96,8 @@ export default function Tool({ children }: { children?: ReactNode }) {
               </span>
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-[var(--c-muted)]">
-              Live NYC permitted street fairs, parades, block parties, athletic runs, and road
-              closures so you don&apos;t walk straight into gridlock.
+              It may be a permitted event: a parade, street fair, block party or race. Pick a
+              borough to see what the city has approved, on which streets and when.
             </p>
           </div>
 
@@ -117,7 +117,7 @@ export default function Tool({ children }: { children?: ReactNode }) {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Filter street or event (e.g. Flatbush, Prospect)..."
+                placeholder="Street or event, like Flatbush"
                 className="w-full bg-transparent py-2 text-sm text-[var(--c-ink)] placeholder-[var(--c-subtle)] outline-none"
               />
               <button
@@ -173,11 +173,11 @@ export default function Tool({ children }: { children?: ReactNode }) {
         <section aria-live="polite" aria-busy={loading} className="space-y-3">
           {loading ? (
             <div className="py-10 text-center text-sm text-[var(--c-muted)]">
-              Loading NYC Permitted Events...
+              Loading city permits...
             </div>
           ) : filtered.length === 0 ? (
             <div className="nn-sheet text-center text-sm text-[var(--c-muted)]">
-              No matching upcoming events found in {borough}.
+              No matching events listed for {borough === "All" ? "any borough" : borough}.
             </div>
           ) : (
             [

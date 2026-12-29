@@ -3,31 +3,35 @@ export const SITE = {
   slug: "crowd",
   name: "NYC Crowds",
   url: "https://nycnow.app/crowd",
-  title: "NYC Crowds Today | Street Fairs, Parades & Road Closures",
-  description: "Why is NYC so crowded today? See permitted street fairs, parades, block parties, races and road closures near you, updated live.",
+  title: "NYC Crowds Today: Parades, Street Fairs and Street Events",
+  description: "Why is your street crowded today? See city-permitted parades, street fairs, block parties and races by borough, with streets, hours and closure type.",
   tagline: "Lists permitted street fairs, parades and other events that will crowd New York City streets.",
 };
 
 export const FAQ: Array<{ q: string; a: string }> = [
   {
     "q": "Why is NYC so crowded today?",
-    "a": "Often because of a permitted event: a parade, street fair, race, block party or festival. Pick a borough to see what the city has approved for today and the days ahead, and which ones close a street."
+    "a": "It may be a permitted event: a parade, street fair, race, block party or festival. Pick a borough to see what the city has approved for today and the days ahead. Holidays, tourists and protests can also fill streets without showing up here."
   },
   {
     "q": "Why is my street so crowded today?",
-    "a": "Check your borough for an event on or near your street. If nothing is listed, it may just be the usual rush, and How Busy, also part of NYC Now, shows the normal crowd for each hour."
-  },
-  {
-    "q": "Which streets are closed for events in NYC today?",
-    "a": "Turn on the closures filter to see only the events with a street or curb closure. If your own street is closed and no event is listed, check the address in ParkWatch for construction."
+    "a": "Pick your borough and type your street in the search box. If a permitted event is on or near your block, it shows with its hours. If nothing is listed, it may be the usual rush or something the city list does not cover."
   },
   {
     "q": "Is there a parade in NYC today?",
-    "a": "Search for the word parade. Parades need a city permit, so they show up here with their street, date and hours."
+    "a": "Check the parade list on this page. It shows the next permitted parades, up to 10, with the date, permit hours, borough and streets. To search instead, choose All and type parade. The city list covers about the next month."
+  },
+  {
+    "q": "What street events are in NYC today?",
+    "a": "The list above shows today's permitted events for the borough you pick: street fairs, block parties, markets, plaza events, races and more. Choose All to see every borough. Some entries are long holiday setups or youth sports, not big crowds."
+  },
+  {
+    "q": "What do Full Street Closure and Curb Lane Only mean?",
+    "a": "They are the closure labels on the city permit. Full Street Closure means the permit closes the street. Curb Lane Only covers the lane by the curb, not the whole street. The Street Closures Only button shows just the events that close a street."
   },
   {
     "q": "Where does the event list come from?",
-    "a": "From the city's permitted event information on NYC Open Data. Protests, private events and last-minute changes may be missing."
+    "a": "From NYC Permitted Event Information on NYC Open Data. It covers about the next month, and film permits appear only when they affect a street for at least five days. Protests, private events and last-minute changes may be missing."
   },
   {
     "q": "Is NYC Crowds free, and who makes it?",

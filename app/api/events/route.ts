@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
   }
   if (q) {
     const safe = q.replace(/'/g, "''").toUpperCase();
-    clauses.push(`(upper(event_name) like '%${safe}%' OR upper(event_location) like '%${safe}%')`);
+    clauses.push(`(upper(event_name) like '%${safe}%' OR upper(event_location) like '%${safe}%' OR upper(event_type) like '%${safe}%')`);
   }
 
   const url = `${EVENTS_URL}?$where=${encodeURIComponent(
@@ -41,7 +41,8 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const rows = (await res.json()) as Array<Record<string, string>>;
+    // The city list holds test records.
+    const rows = ((await res.json()) as Array<Record<string, string>>).filter((r) => !/^test event/i.test(r.event_name || ""));
     // The city files one permit per date, so the same event at the same spot becomes one entry with its other dates counted.
     const byEvent = new Map<string, {
       id: string; name: string; type: string; borough: string; location: string; closure: string;
@@ -70,7 +71,8 @@ export async function GET(request: NextRequest) {
       (e.today ? 0 : 3) + (/^sport/i.test(e.type) ? 2 : /none|n\/a/i.test(e.closure) ? 1 : 0);
     const all = [...byEvent.values()].filter((e) => e.today || !/^sport/i.test(e.type));
     const todayCount = all.filter((e) => e.today).length;
-    const later = all.filter((e) => !e.today).slice(0, 40);
+    // The next 40, plus any later street closure so the closures button still finds them.
+    const later = all.filter((e) => !e.today).filter((e, i) => i < 40 || /full street|sidewalk and street/i.test(e.closure));
     const events = [...all.filter((e) => e.today).sort((a, b) => rank(a) - rank(b) || a.start.localeCompare(b.start)).slice(0, 80), ...later]
       .map(({ dates, ...e }) => ({ ...e, more: dates.length - 1 }));
 
