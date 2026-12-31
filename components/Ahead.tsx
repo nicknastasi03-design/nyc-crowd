@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import { eventPlace, eventTitle } from "@/lib/title";
 
 // Server-rendered from the city's permit list, so the parade dates are in the page before any script runs.
 const EVENTS_URL = "https://data.cityofnewyork.us/resource/tvpp-9vvx.json";
@@ -66,12 +67,12 @@ function List({ items }: { items: Row[] }) {
     <ul className="nn-sheet mt-3 divide-y divide-[var(--c-border)]">
       {items.map((r, i) => (
         <li key={`${r.event_id}-${i}`} className="py-3">
-          <p className="text-sm font-semibold">{(r.event_name || "Permitted event").trim()}</p>
+          <p className="text-sm font-semibold">{eventTitle(r.event_name || "Permitted event")}</p>
           <p className="mt-1 font-mono text-[0.6875rem] text-[var(--c-muted)]">
             {day(r.start_date_time)}, {time(r.start_date_time)} to {r.end_date_time.slice(0, 10) === r.start_date_time.slice(0, 10) ? "" : `${day(r.end_date_time)}, `}
             {time(r.end_date_time)} · {r.event_borough} · {r.street_closure_type}
           </p>
-          <p className="mt-1 text-xs text-[var(--c-muted)]">{streets(r.event_location)}</p>
+          <p className="mt-1 text-xs text-[var(--c-muted)]">{eventPlace(streets(r.event_location))}</p>
         </li>
       ))}
     </ul>

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import MotionShell from "@/components/MotionShell";
 import ToolModel, { ToolLcd } from "@/components/ToolModel";
+import { eventPlace, eventTitle } from "@/lib/title";
 
 interface EventItem {
   id: string;
@@ -33,6 +34,7 @@ function when(e: EventItem) {
   return span + (e.more ? `, and ${e.more} more ${e.more === 1 ? "date" : "dates"}` : "");
 }
 
+const TAG = "rounded bg-[var(--c-surface-2)] px-2 py-0.5 font-mono text-[0.625rem] font-semibold text-[var(--c-muted)]";
 const BOROUGHS = ["Brooklyn", "Manhattan", "Queens", "Bronx", "Staten Island", "All"];
 
 export default function Tool({ children }: { children?: ReactNode }) {
@@ -190,16 +192,15 @@ export default function Tool({ children }: { children?: ReactNode }) {
             <div className="nn-sheet divide-y divide-[var(--c-border)]">
               {g.items.map((ev) => {
                 const hasClosure = ev.closure && !/none|n\/a/i.test(ev.closure);
+                const title = eventTitle(ev.name);
                 return (
                   <div key={ev.id} className="p-4 space-y-1.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-sm font-semibold text-[var(--c-ink)]">{ev.name}</h3>
-                        <span className="rounded bg-[var(--c-surface-2)] px-2 py-0.5 font-mono text-[0.625rem] font-semibold text-[var(--c-muted)]">
-                          {ev.type}
-                        </span>
+                        <h3 className="text-sm font-semibold text-[var(--c-ink)]">{title}</h3>
+                        {title.toLowerCase() !== ev.type.toLowerCase() && <span className={TAG}>{ev.type}</span>}
                         {hasClosure && (
-                          <span className="rounded bg-[var(--c-bad-soft)] border border-[var(--c-bad)]/30 px-2 py-0.5 font-mono text-[0.625rem] font-bold text-[var(--c-bad)]">
+                          <span className={/^curb lane only$/i.test(ev.closure) ? TAG : "rounded bg-[var(--c-bad-soft)] border border-[var(--c-bad)]/30 px-2 py-0.5 font-mono text-[0.625rem] font-bold text-[var(--c-bad)]"}>
                             {ev.closure}
                           </span>
                         )}
@@ -210,7 +211,7 @@ export default function Tool({ children }: { children?: ReactNode }) {
                       </span>
                     </div>
                     {ev.location && (
-                      <p className="text-xs text-[var(--c-muted)]">{ev.location}</p>
+                      <p className="text-xs text-[var(--c-muted)]">{eventPlace(ev.location)}</p>
                     )}
                   </div>
                 );
