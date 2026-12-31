@@ -8,5 +8,5 @@ export function eventTitle(s: string) {
 
 /** "THROOP AVENUE between LORIMER STREET and MIDDLETON STREET": fix each run of capitals, keep the words between. */
 export function eventPlace(s = "") {
-  return s.replace(/\b\d*[A-Z][A-Z0-9'.-]+(?: +[A-Z0-9][A-Z0-9'.-]*(?![a-z]))*/g, (run) => nice(run));
+  return s.replace(/\s*,\s*/g, ", ").replace(/\b\d*[A-Z][A-Z0-9'.-]+(?: +[A-Z0-9][A-Z0-9'.-]*(?![a-z]))*/g, (run) => nice(run));
 }

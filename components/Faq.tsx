@@ -34,34 +34,33 @@ export default function Faq(): ReactNode {
   return (
     <>
       <section aria-labelledby="faq-heading" className="mt-14">
-        <h2 id="faq-heading" className="dk-display text-2xl font-semibold sm:text-3xl">
+        <h2 id="faq-heading" className="dk-display text-[2rem]">
           Questions
         </h2>
-        <div className="nn-sheet mt-4 divide-y divide-[var(--c-border)]">
+        <div className="mt-3 divide-y divide-[var(--c-border)]">
           {FAQ.map((f) => (
-            <details key={f.q} className="group px-4 py-3 sm:px-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-semibold [&::-webkit-details-marker]:hidden">
-                <h3 className="text-base">{f.q}</h3>
-                <span aria-hidden="true" className="text-[var(--c-muted)] transition-transform group-open:rotate-45">
+            <details key={f.q} className="group py-2">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-semibold [&::-webkit-details-marker]:hidden">
+                <h3 className="text-lg leading-snug">{f.q}</h3>
+                <span aria-hidden="true" className="text-2xl transition-transform group-open:rotate-45">
                   +
                 </span>
               </summary>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--c-muted)]">{f.a}</p>
+              <p className="mt-1 mb-2 max-w-2xl text-base leading-relaxed text-[var(--c-muted)]">{f.a}</p>
             </details>
           ))}
         </div>
       </section>
       <section aria-labelledby="related-heading" className="mt-10">
-        <h2 id="related-heading" className="dk-display text-2xl font-semibold sm:text-3xl">
+        <h2 id="related-heading" className="dk-display text-[2rem]">
           Related tools
         </h2>
-        <ul className="mt-3 space-y-2 text-sm text-[var(--c-muted)]">
+        <ul className="mt-3 divide-y divide-[var(--c-border)] text-base text-[var(--c-muted)]">
           {RELATED.map((r) => (
             <li key={r.slug}>
-              <a href={`https://nycnow.app/${r.slug}`} className="inline-block py-1 font-semibold text-[var(--c-accent)] hover:underline">
-                {r.name}
+              <a href={`https://nycnow.app/${r.slug}`} className="nn-row block py-3 leading-snug">
+                <b className="text-[var(--c-ink)] underline decoration-[var(--c)] decoration-[3px] underline-offset-4">{r.name}</b>: {r.what}
               </a>
-              : {r.what}
             </li>
           ))}
         </ul>

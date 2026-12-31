@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import EventRow, { Closure } from "@/components/EventRow";
 import { eventPlace, eventTitle } from "@/lib/title";
 
 // Server-rendered from the city's permit list, so the parade dates are in the page before any script runs.
@@ -62,56 +63,68 @@ function streets(location = "") {
   return names.join(", ").toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase());
 }
 
-function List({ items }: { items: Row[] }) {
+const short = (s: string) => new Date(`${s.slice(0, 10)}T12:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
+
+/** Parades lead with the date, today's closed streets with the hour. */
+function List({ items, byDate }: { items: Row[]; byDate?: boolean }) {
   return (
-    <ul className="nn-sheet mt-3 divide-y divide-[var(--c-border)]">
-      {items.map((r, i) => (
-        <li key={`${r.event_id}-${i}`} className="py-3">
-          <p className="text-sm font-semibold">{eventTitle(r.event_name || "Permitted event")}</p>
-          <p className="mt-1 font-mono text-[0.6875rem] text-[var(--c-muted)]">
-            {day(r.start_date_time)}, {time(r.start_date_time)} to {r.end_date_time.slice(0, 10) === r.start_date_time.slice(0, 10) ? "" : `${day(r.end_date_time)}, `}
-            {time(r.end_date_time)} · {r.event_borough} · {r.street_closure_type}
-          </p>
-          <p className="mt-1 text-xs text-[var(--c-muted)]">{eventPlace(streets(r.event_location))}</p>
-        </li>
-      ))}
+    <ul className="mt-3">
+      {items.map((r, i) => {
+        const oneDay = r.end_date_time.slice(0, 10) === r.start_date_time.slice(0, 10);
+        const ends = `${oneDay ? "" : `${day(r.end_date_time)}, `}${time(r.end_date_time)}`;
+        return (
+          <EventRow
+            key={`${r.event_id}-${i}`}
+            at={byDate ? short(r.start_date_time) : time(r.start_date_time)}
+            until={byDate ? `${new Date(`${r.start_date_time.slice(0, 10)}T12:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", weekday: "long" })}, ${r.start_date_time.slice(0, 4)}` : `to ${ends}`}
+            title={eventTitle(r.event_name || "Permitted event")}
+          >
+            {byDate && <p className="mt-1 text-[0.9375rem] leading-snug font-semibold tabular-nums">{time(r.start_date_time)} to {ends}</p>}
+            <p className="mt-1 text-[0.9375rem] leading-snug font-semibold">
+              <span className="mr-3">{r.event_borough}</span>
+              <Closure kind={r.street_closure_type} />
+            </p>
+            <p className="mt-1 text-[0.9375rem] leading-snug text-[var(--c-muted)]">{eventPlace(streets(r.event_location))}</p>
+          </EventRow>
+        );
+      })}
     </ul>
   );
 }
 
-const link = "font-semibold text-[var(--c-accent)] hover:underline";
+const link = "font-semibold";
 
 export default async function Ahead() {
   const data = await load();
   return (
     <section aria-labelledby="parades-heading" className="mt-14">
-      <h2 id="parades-heading" className="dk-display text-2xl font-semibold sm:text-3xl">
+      <h2 id="parades-heading" className="dk-display text-[2rem]">
         NYC parade today and next parades
       </h2>
       {data ? (
         <>
-          <p className="mt-2 text-sm text-[var(--c-muted)]">
+          <p className="mt-2 text-base text-[var(--c-muted)]">
             From the city permit list on {day(data.today)}. Times are permit hours, not always step-off time.
           </p>
           {data.parades.length > 0 && !data.parades.some((r) => r.start_date_time.slice(0, 10) <= data.today) && (
-            <p className="mt-3 text-sm">No parade permit is listed for {day(data.today)}. The next ones are below.</p>
+            <p className="mt-3 text-base font-semibold">No parade permit is listed for {day(data.today)}. The next ones are below.</p>
           )}
           {data.parades.length ? (
-            <List items={data.parades} />
+            <List items={data.parades} byDate />
           ) : (
-            <p className="mt-3 text-sm">The city list had no upcoming parade permit on that date.</p>
+            <p className="mt-3 text-base font-semibold">The city list had no upcoming parade permit on that date.</p>
           )}
           {data.closed.length > 0 && (
             <>
-              <h3 className="mt-8 text-lg font-semibold">Events with a street closure permit on {day(data.today)}</h3>
+              <h3 className="mt-10 border-b-4 border-[var(--c-ink)] pb-2 text-[1.5rem] leading-tight">Events with a street closure permit on {day(data.today)}</h3>
               <List items={data.closed} />
             </>
           )}
         </>
       ) : (
-        <p className="mt-2 text-sm text-[var(--c-muted)]">The parade list did not load. Try the search box above.</p>
+        <p className="mt-2 text-base text-[var(--c-muted)]">The parade list did not load. Try the search box above.</p>
       )}
-      <p className="mt-4 text-sm leading-relaxed text-[var(--c-muted)]">
+      <p className="mt-4 text-[0.9375rem] leading-relaxed text-[var(--c-muted)]">
         Source:{" "}
         <a href={SOURCE} className={link}>NYC Permitted Event Information</a>. It covers about the next month and can miss protests and late changes.
         For construction and film shoots, check <a href="https://nycnow.app/park" className={link}>ParkWatch</a>. For the usual crowd by hour, see{" "}
