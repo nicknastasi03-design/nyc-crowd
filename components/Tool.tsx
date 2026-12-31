@@ -45,6 +45,7 @@ export default function Tool({ children }: { children?: ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const [events, setEvents] = useState<EventItem[]>([]);
   const [todayCount, setTodayCount] = useState(0);
+  const [searched, setSearched] = useState(""); // the words behind the list on screen
   const abortRef = useRef<AbortController | null>(null);
 
   const loadEvents = useCallback(async (boro: string, q: string) => {
@@ -64,6 +65,7 @@ export default function Tool({ children }: { children?: ReactNode }) {
       if (!res.ok) throw new Error(json.error || "Failed to load events");
       setEvents(json.events || []);
       setTodayCount(json.todayCount || 0);
+      setSearched(q.trim());
     } catch (e) {
       if (e instanceof DOMException && e.name === "AbortError") return;
       setError(e instanceof Error ? e.message : "Failed to load");
@@ -120,7 +122,7 @@ export default function Tool({ children }: { children?: ReactNode }) {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Street or event, like Flatbush"
+                placeholder="Try Broadway"
                 className="w-full bg-transparent py-2 text-sm text-[var(--c-ink)] placeholder-[var(--c-subtle)] outline-none"
               />
               <button
@@ -160,7 +162,7 @@ export default function Tool({ children }: { children?: ReactNode }) {
                     : ""
                 }`}
               >
-                Street Closures Only
+                Street closures only
               </button>
             </div>
             </div>
@@ -180,7 +182,9 @@ export default function Tool({ children }: { children?: ReactNode }) {
             </div>
           ) : filtered.length === 0 ? (
             <div className="nn-sheet text-center text-sm text-[var(--c-muted)]">
-              No matching events listed for {borough === "All" ? "any borough" : borough}.
+              {searched && !events.length
+                ? `Nothing permitted on that street today or coming up. ${borough === "All" ? "Try a nearby avenue." : "Try All, or a nearby avenue."}`
+                : `No matching events listed for ${borough === "All" ? "any borough" : borough}.`}
             </div>
           ) : (
             [
