@@ -113,6 +113,7 @@ export default function Tool({ children }: { children?: ReactNode }) {
               value={error ? "No list." : loading && !events.length ? undefined : todayCount}
               note={error ? "City events did not load" : loading ? "Reading city event permits" : `${todayCount === 1 ? "permitted event" : "permitted events"} today${searched ? ` matching “${searched}”` : ""}`}
               busy={loading}
+              share={error ? null : { slug: "crowd", title: `${borough === "All" ? "New York City" : borough}${searched ? `, “${searched}”` : ""}`, big: todayCount, unit: `${todayCount === 1 ? "permitted event" : "permitted events"} today`, notes: ["Parades, street fairs, block parties and races the city has approved."] }}
             />
             <div className="nn-ctl">
               {error && <p role="alert" className="nn-note">{error}</p>}
